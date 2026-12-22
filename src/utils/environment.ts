@@ -18,7 +18,7 @@ export function getOptionalEnv<EnvType extends keyof Converters = 'string'>(
     envName: string,
     envType?: EnvType,
 ): ReturnType<Converters[EnvType]> | undefined {
-    if (!process || !process.env) return undefined as ReturnType<Converters[EnvType]>;
+    if (typeof process === 'undefined' || !process.env) return undefined as ReturnType<Converters[EnvType]>;
 
     const converter = envType ? converters[envType] : converters.string;
 
